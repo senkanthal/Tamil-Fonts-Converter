@@ -27,3 +27,14 @@ test('converts both directions and between legacy encodings', () => {
   expect(convertText('f', 'Bamini', 'Tscii')).toBe('¸');
   expect(convertText('😊', 'Nakkeeran', 'Unicode')).toBe('😊');
 });
+
+test('converts overlapping and decomposed legacy equivalents', () => {
+  expect(convertText('û‘', 'Anjal', 'Unicode')).toBe('க்ஷா');
+  expect(convertText('nws', 'Bamini', 'Unicode')).toBe('றௌ');
+  expect(convertText('nfs; nts;is nfshp', 'Bamini', 'Unicode')).toBe(
+    'கெள் வெள்ளை கௌரி'
+  );
+  expect(convertText('கௌ e\u0301 😀', 'Unicode', 'Bamini')).toBe(
+    'nfs e\u0301 😀'
+  );
+});
