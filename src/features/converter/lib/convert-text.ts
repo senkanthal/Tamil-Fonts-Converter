@@ -1,4 +1,4 @@
-import { regExpList } from 'tamil-language-tools-and-assets';
+import { applyMapping, regExpList } from 'tamil-language-tools-and-assets';
 
 type Rule = [source: string, target: string];
 
@@ -31,6 +31,10 @@ function compileRules(font: string, reverse: boolean) {
 }
 
 function applyRules(text: string, font: string, reverse: boolean) {
+  if (font === 'Stmzh' || font === 'StmzhAnsi') {
+    return applyMapping(text, regExpList[reverse ? `Uni${font}` : font]);
+  }
+
   const rules = compileRules(font, reverse);
   const input = reverse
     ? text.replace(/[\u0b80-\u0bff]+/g, (tamil) => tamil.normalize('NFC'))

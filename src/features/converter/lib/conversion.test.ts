@@ -8,7 +8,7 @@ import {
 } from '@/features/converter/lib/font-schemas';
 
 test('retains public font route names and validates conversion pairs', () => {
-  expect(availableFonts).toHaveLength(22);
+  expect(availableFonts).toHaveLength(24);
   expect(fontSchema.parse('Nakkeeran')).toBe('Nakkeeran');
   expect(
     conversionPairSchema.safeParse({ from: 'Unicode', to: 'Bamini' }).success
@@ -19,6 +19,18 @@ test('retains public font route names and validates conversion pairs', () => {
   expect(
     conversionPairSchema.safeParse({ from: 'Unicode', to: 'Unicode' }).success
   ).toBe(true);
+});
+
+test('uses the published STMZH mappings for both text representations', () => {
+  const privateUse = '\uF03E\uF074\uF0B5 \uF02F \uF0F4ு';
+  const ansi = '>tµ / ôு';
+  const unicode = 'தமிழ் / ஙு';
+
+  expect(convertText(unicode, 'Unicode', 'Stmzh')).toBe(privateUse);
+  expect(convertText(privateUse, 'Stmzh', 'Unicode')).toBe(unicode);
+  expect(convertText(privateUse, 'Stmzh', 'StmzhAnsi')).toBe(ansi);
+  expect(convertText(ansi, 'StmzhAnsi', 'Stmzh')).toBe(privateUse);
+  expect(convertText('ØïeV', 'StmzhAnsi', 'Unicode')).toBe('கெளா');
 });
 
 test('converts both directions and between legacy encodings', () => {
